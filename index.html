@@ -1,343 +1,224 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VisionAI Studio - AI Video Generator</title>
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#080b14;color:#fff;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;border-bottom:1px solid #202536}
-.logo{font-size:23px;font-weight:bold;color:#9b8cff}
-.logo span{color:#fff}
-nav a{color:#bbb;text-decoration:none;margin-left:20px}
-.hero{text-align:center;padding:60px 20px 35px}
-.tag{display:inline-block;padding:9px 17px;background:#19172d;border:1px solid #51418b;border-radius:30px;color:#b8aaff;font-size:13px}
-h1{font-size:clamp(34px,6vw,58px);margin:24px 0 15px}
-h1 span{color:#9b83ff}
-.hero p{color:#a5a9b8;line-height:1.7}
-.container{max-width:1000px;margin:25px auto;padding:20px}
-.panel{background:#111625;border:1px solid #252d40;border-radius:18px;padding:25px;margin-bottom:22px}
-label{display:block;margin:18px 0 9px;font-weight:bold}
-textarea,select,.key-input{
-width:100%;padding:15px;border-radius:10px;
-border:1px solid #30394e;background:#090e1b;
-color:white;font-size:15px;outline:none
-}
-textarea{height:140px;resize:vertical}
-textarea:focus,select:focus,.key-input:focus{border-color:#927aff}
-.options{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:10px}
-button{cursor:pointer;border:0;border-radius:10px;padding:13px 18px;font-weight:bold}
-.generate{width:100%;margin-top:20px;padding:16px;color:white;font-size:16px;background:linear-gradient(90deg,#7655f6,#b15ce8)}
-.generate:hover{opacity:.9}
-.secondary{background:#252b40;color:#ddd;margin-top:10px}
-.examples{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
-.example{background:#20253a;color:#c8c4ff;border:1px solid #363d59;font-size:12px}
-.preview{margin-top:25px;padding:35px 20px;text-align:center;background:#090e1b;border:1px dashed #39435a;border-radius:14px;color:#a9afc2;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
-.preview .icon{font-size:42px}
-.status{font-size:12px;color:#a99aff}
-.history-item{padding:13px;margin-top:9px;background:#1a2031;border-radius:9px;color:#c8ccda;font-size:14px;overflow-wrap:anywhere}
-.api-card{background:#0b1120;border:1px solid #30394e;padding:18px;border-radius:13px;margin-top:18px}
-.api-card h3{color:#c4b5fd}
-.api-actions{display:flex;gap:10px;flex-wrap:wrap}
-.api-actions button{flex:1}
-.api-note{font-size:12px;color:#9299ad;line-height:1.6;margin-top:15px}
-footer{text-align:center;padding:30px;color:#777;font-size:13px}
-@media(max-width:650px){
-header{padding:18px 5%}
-nav{display:none}
-.options{grid-template-columns:1fr}
-.container{padding:12px}
-.panel{padding:17px}
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="logo">VisionAI <span>Studio</span></div>
-  <nav>
-    <a href="#generator">Generator</a>
-    <a href="#apiSettings">API Settings</a>
-    <a href="#history">History</a>
-  </nav>
-</header>
-
-<section class="hero">
-  <div class="tag">✦ AI VIDEO CREATION STUDIO</div>
-  <h1>Turn Your Ideas Into <span>Videos</span></h1>
-  <p>Describe your imagination and create amazing AI videos.<br>
-  Your creative journey starts here.</p>
-</section>
-
-<main class="container">
-
-<!-- VIDEO GENERATOR -->
-
-<section class="panel" id="generator">
-<h2>🎬 Create Your Video</h2>
-<p style="color:#9299ad;margin-top:8px">Describe the video you want to generate.</p>
-
-<label for="prompt">Your Video Prompt</label>
-<textarea id="prompt" placeholder="Describe your video idea here..."></textarea>
-
-<div class="examples">
-<button class="example" onclick="usePrompt('A futuristic city at night with flying cars, cinematic lighting')">🌆 Futuristic City</button>
-<button class="example" onclick="usePrompt('A beautiful waterfall in a green forest, realistic nature film')">🌳 Nature</button>
-<button class="example" onclick="usePrompt('An astronaut walking on Mars, cinematic space adventure')">🚀 Space</button>
-<button class="example" onclick="usePrompt('A cute animated robot dancing in a colorful room')">🤖 Animation</button>
-</div>
-
-<div class="options">
-<div>
-<label for="ratio">Aspect Ratio</label>
-<select id="ratio">
-<option value="16:9">16:9 Landscape</option>
-<option value="9:16">9:16 Portrait</option>
-<option value="1:1">1:1 Square</option>
-</select>
-</div>
-
-<div>
-<label for="duration">Duration</label>
-<select id="duration">
-<option value="5">5 Seconds</option>
-<option value="10">10 Seconds</option>
-<option value="15">15 Seconds</option>
-</select>
-</div>
-
-<div>
-<label for="quality">Quality</label>
-<select id="quality">
-<option value="720p">720p HD</option>
-<option value="1080p">1080p Full HD</option>
-<option value="4K">4K Ultra HD</option>
-</select>
-</div>
-</div>
-
-<label for="style">Video Style</label>
-<select id="style">
-<option>Cinematic</option>
-<option>Realistic</option>
-<option>Anime</option>
-<option>3D Animation</option>
-<option>Documentary</option>
-<option>Fantasy</option>
-</select>
-
-<button class="generate" onclick="generateVideo()">✨ Generate AI Video</button>
-
-<div class="preview" id="preview">
-<div class="icon">🎥</div>
-<h3>Your Video Preview</h3>
-<p>Your generated video will appear here.</p>
-<span class="status">API NOT CONNECTED</span>
-</div>
-</section>
-
-<!-- API KEY SETTINGS -->
-
-<section class="panel" id="apiSettings">
-<h2>🔑 API Key Settings</h2>
-<p style="color:#9299ad;margin-top:8px">
-Save and edit your API keys here.
-</p>
-
-<div class="api-card">
-<h3>OmniRoute API</h3>
-<label for="omniKey">OmniRoute API Key</label>
-<input class="key-input" id="omniKey" type="password"
-placeholder="Enter OmniRoute API Key" autocomplete="off">
-
-<div class="api-actions">
-<button class="generate" onclick="saveKey('omniKey')">💾 Save Key</button>
-<button class="secondary" onclick="editKey('omniKey')">✏️ Edit Key</button>
-</div>
-</div>
-
-<div class="api-card">
-<h3>FreeLLMAPI</h3>
-<label for="freeKey">FreeLLMAPI API Key</label>
-<input class="key-input" id="freeKey" type="password"
-placeholder="Enter FreeLLMAPI API Key" autocomplete="off">
-
-<div class="api-actions">
-<button class="generate" onclick="saveKey('freeKey')">💾 Save Key</button>
-<button class="secondary" onclick="editKey('freeKey')">✏️ Edit Key</button>
-</div>
-</div>
-
-<p id="keyStatus" style="margin-top:18px;color:#a99aff">
-API Keys not saved yet.
-</p>
-
-<p class="api-note">
-Note: Keys are saved in this browser only. They are not connected
-to video generation yet. Do not store production API secrets in
-public browser storage. A secure backend is needed before using
-these keys for real video generation.
-</p>
-</section>
-
-<!-- PROMPT HISTORY -->
-
-<section class="panel" id="history">
-<h2>🕘 Recent Prompts</h2>
-<div id="historyList">
-<p style="color:#9299ad;margin-top:15px">No prompts yet.</p>
-</div>
-<button class="example" style="margin-top:15px" onclick="clearHistory()">Clear History</button>
-</section>
-
-</main>
-
-<footer>
-© 2026 VisionAI Studio · Create Without Limits
-</footer>
-
-<script>
-
 // PROMPT EXAMPLES
-
-function usePrompt(text){
-document.getElementById("prompt").value=text;
+function usePrompt(text) {
+  document.getElementById("prompt").value = text;
 }
 
 // API KEY SAVE
+function saveKey(id) {
+  const key = document.getElementById(id).value.trim();
 
-function saveKey(id){
-const key=document.getElementById(id).value.trim();
+  if (!key) {
+    alert("Please enter API Key first!");
+    return;
+  }
 
-if(!key){
-alert("Please enter API Key first!");
-return;
+  localStorage.setItem(id, key);
+  document.getElementById("keyStatus").innerText =
+    "✅ " + (id === "freeKey" ? "FreeLLMAPI" : "OmniRoute") + " Key Saved!";
 }
 
-localStorage.setItem(id,key);
-
-document.getElementById("keyStatus").innerText=
-"✅ "+(id==="omniKey"?"OmniRoute":"FreeLLMAPI")+" Key Saved Successfully!";
-}
-
-// EDIT SAVED API KEY
-
-function editKey(id){
-const saved=localStorage.getItem(id);
-
-if(saved){
-document.getElementById(id).value=saved;
-document.getElementById(id).focus();
-document.getElementById("keyStatus").innerText=
-"✏️ You can now edit your "+(id==="omniKey"?"OmniRoute":"FreeLLMAPI")+" Key. Press Save Key after editing.";
-}else{
-document.getElementById(id).focus();
-document.getElementById("keyStatus").innerText="No saved key found. Enter a new key.";
-}
+// EDIT KEY
+function editKey(id) {
+  const saved = localStorage.getItem(id);
+  document.getElementById(id).value = saved || "";
+  document.getElementById(id).focus();
 }
 
 // LOAD SAVED KEYS
+function loadKeys() {
+  document.getElementById("omniKey").value =
+    localStorage.getItem("omniKey") || "";
 
-function loadKeys(){
-document.getElementById("omniKey").value=
-localStorage.getItem("omniKey")||"";
-
-document.getElementById("freeKey").value=
-localStorage.getItem("freeKey")||"";
+  document.getElementById("freeKey").value =
+    localStorage.getItem("freeKey") || "";
 }
 
-// VIDEO GENERATOR DEMO
-
-function generateVideo(){
-const prompt=document.getElementById("prompt").value.trim();
-
-if(!prompt){
-alert("Please enter your video prompt first!");
-return;
+// SAFE TEXT
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
 
-const settings={
-prompt:prompt,
-ratio:document.getElementById("ratio").value,
-duration:document.getElementById("duration").value,
-quality:document.getElementById("quality").value,
-style:document.getElementById("style").value
-};
+// REAL FREELLMAPI VIDEO GENERATOR
+async function generateVideo() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const apiKey = localStorage.getItem("freeKey");
 
-saveHistory(settings);
+  if (!prompt) {
+    alert("Please enter your video prompt!");
+    return;
+  }
 
-document.getElementById("preview").innerHTML=`
-<div class="icon">✨</div>
-<h3>Prompt Ready!</h3>
-<p>Your prompt has been saved.</p>
-<p style="color:#a99aff">
-${escapeHTML(settings.style)} ·
-${escapeHTML(settings.ratio)} ·
-${escapeHTML(settings.quality)}
-</p>
-<span class="status">VIDEO API NOT CONNECTED YET</span>
-`;
-}
+  if (!apiKey) {
+    alert("Please save your FreeLLMAPI Key first!");
+    document.getElementById("apiSettings").scrollIntoView();
+    return;
+  }
 
-// SAFE TEXT DISPLAY
+  const button = document.querySelector(".generate");
+  const preview = document.getElementById("preview");
 
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,char=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-})[char]);
+  const duration = Number(document.getElementById("duration").value);
+  const ratio = document.getElementById("ratio").value;
+  const style = document.getElementById("style").value;
+
+  // FreeLLMAPI supports 16:9 and 9:16
+  const aspectRatio = ratio === "9:16" ? "9:16" : "16:9";
+
+  const finalPrompt = prompt + ". Visual style: " + style +
+    ". High quality cinematic video, smooth motion.";
+
+  button.disabled = true;
+  button.innerText = "⏳ Generating Video...";
+  preview.innerHTML = `
+    <div class="icon">🎬</div>
+    <h3>Generating your video...</h3>
+    <p>Please wait. Video generation can take several minutes.</p>
+    <span class="status">CONNECTING TO FREELLMAPI</span>
+  `;
+
+  try {
+    const response = await fetch(
+      "http://localhost:3001/v1/videos/generations",
+      {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + apiKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: "auto",
+          prompt: finalPrompt,
+          duration: duration,
+          aspect_ratio: aspectRatio
+        })
+      }
+    );
+
+    if (!response.ok) {
+      let errorMessage = "API Error: " + response.status;
+
+      try {
+        const errorData = await response.json();
+        errorMessage =
+          errorData.error?.message || errorMessage;
+      } catch (e) {}
+
+      throw new Error(errorMessage);
+    }
+
+    const videoBlob = await response.blob();
+
+    if (!videoBlob.size) {
+      throw new Error("API returned an empty video.");
+    }
+
+    const videoURL = URL.createObjectURL(videoBlob);
+
+    preview.innerHTML = `
+      <h3>🎉 Your Video is Ready!</h3>
+      <video controls autoplay style="
+        width:100%;
+        max-width:700px;
+        border-radius:12px;
+        margin-top:15px;
+      ">
+        <source src="${videoURL}" type="video/mp4">
+        Your browser does not support video.
+      </video>
+      <a href="${videoURL}" download="VisionAI-Video.mp4"
+         style="
+         display:inline-block;
+         margin-top:18px;
+         padding:13px 22px;
+         background:#7655f6;
+         color:white;
+         border-radius:9px;
+         text-decoration:none;
+         font-weight:bold;
+         ">
+         ⬇ Download Video
+      </a>
+      <p class="status">VIDEO GENERATED SUCCESSFULLY</p>
+    `;
+
+    saveHistory({
+      prompt,
+      ratio,
+      duration,
+      style
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    preview.innerHTML = `
+      <div class="icon">⚠️</div>
+      <h3>Video Generation Failed</h3>
+      <p style="color:#ff9b9b;overflow-wrap:anywhere">
+        ${escapeHTML(error.message)}
+      </p>
+      <p class="status">
+        Check FreeLLMAPI connection and video models.
+      </p>
+    `;
+  } finally {
+    button.disabled = false;
+    button.innerText = "✨ Generate AI Video";
+  }
 }
 
 // PROMPT HISTORY
+function saveHistory(item) {
+  let history = JSON.parse(
+    localStorage.getItem("visionHistory") || "[]"
+  );
 
-function saveHistory(item){
-let history=JSON.parse(localStorage.getItem("visionHistory")||"[]");
-history.unshift(item);
-history=history.slice(0,10);
-localStorage.setItem("visionHistory",JSON.stringify(history));
-showHistory();
+  history.unshift(item);
+  history = history.slice(0, 10);
+
+  localStorage.setItem("visionHistory", JSON.stringify(history));
+  showHistory();
 }
 
-function showHistory(){
-const history=JSON.parse(localStorage.getItem("visionHistory")||"[]");
-const list=document.getElementById("historyList");
+function showHistory() {
+  const history = JSON.parse(
+    localStorage.getItem("visionHistory") || "[]"
+  );
 
-if(!history.length){
-list.innerHTML='<p style="color:#9299ad;margin-top:15px">No prompts yet.</p>';
-return;
+  const list = document.getElementById("historyList");
+
+  if (!history.length) {
+    list.innerHTML =
+      '<p style="color:#9299ad;margin-top:15px">No prompts yet.</p>';
+    return;
+  }
+
+  list.innerHTML = history.map(item => `
+    <div class="history-item">
+      ${escapeHTML(item.prompt)}
+      <br>
+      <small style="color:#9b8cff">
+        ${escapeHTML(item.style || "")} ·
+        ${escapeHTML(item.ratio || "")}
+      </small>
+    </div>
+  `).join("");
 }
 
-list.innerHTML=history.map(item=>`
-<div class="history-item">
-${escapeHTML(item.prompt)}
-<br>
-<small style="color:#9b8cff">
-${escapeHTML(item.style)} · ${escapeHTML(item.ratio)}
-</small>
-</div>
-`).join("");
-}
-
-function clearHistory(){
-if(confirm("Clear all prompt history?")){
-localStorage.removeItem("visionHistory");
-showHistory();
-}
+function clearHistory() {
+  if (confirm("Clear all prompt history?")) {
+    localStorage.removeItem("visionHistory");
+    showHistory();
+  }
 }
 
 // START
-
 loadKeys();
 showHistory();
-
-</script>
-
-</body>
-</html>
