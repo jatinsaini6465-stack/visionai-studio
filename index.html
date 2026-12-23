@@ -3,296 +3,607 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VisionAI Studio</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090d18;color:#f4f6ff;font-family:Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:10px;padding:12px 17px;font-weight:700}
-.top{height:65px;border-bottom:1px solid #252d40;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#101626;position:sticky;top:0;z-index:5}
-.logo{font-size:20px;font-weight:900;color:#a78bfa}
-.logo span{color:white}
-.wrap{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px)}
-nav{background:#101626;padding:20px 12px;border-right:1px solid #252d40}
-nav button{display:block;width:100%;text-align:left;background:transparent;color:#aeb9d1;margin:5px 0}
-nav button.active,nav button:hover{background:#29264b;color:white}
-main{padding:25px;max-width:1200px;width:100%;margin:auto}
-h1{font-size:27px;margin:5px 0 8px}
-.muted{color:#9aa7c1;font-size:13px;line-height:1.6}
-.panel{background:#131b2c;border:1px solid #29344b;border-radius:15px;padding:20px;margin:17px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-label{display:block;color:#bac6dd;font-size:13px;margin:12px 0 7px}
-input,textarea,select{width:100%;padding:12px;background:#0b1220;border:1px solid #35415b;color:white;border-radius:9px;outline:none}
-textarea{min-height:125px;resize:vertical}
-input:focus,textarea:focus,select:focus{border-color:#9b83ff}
-.primary{background:linear-gradient(100deg,#7855ed,#bd56c8);color:white}
-.secondary{background:#26334b;color:white}
-.danger{background:#642e42;color:white}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.tag{display:inline-block;background:#282348;color:#c8baff;padding:6px 10px;border-radius:20px;font-size:12px}
-.scene{border:1px solid #303b53;background:#0d1525;padding:15px;border-radius:12px;margin:12px 0}
-.scene h3{margin:0 0 8px;font-size:15px}
-.scene textarea{min-height:80px}
-.hidden{display:none!important}
-#status{padding:12px;border-radius:9px;background:#202a40;color:#d6dfff;margin-top:15px;white-space:pre-wrap;font-size:13px}
-video{width:100%;max-height:420px;background:#05070c;border-radius:12px}
-.preview{min-height:150px;display:grid;place-items:center;background:#0a1020;border:1px dashed #44516c;border-radius:12px;color:#8d9ab4;text-align:center;padding:20px}
-small{color:#9aa7c1}
-@media(max-width:700px){
-.wrap{grid-template-columns:1fr}
-nav{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid #29344b}
-nav button{white-space:nowrap;width:auto;margin:3px}
-main{padding:14px}
-.grid{grid-template-columns:1fr}
-.top{padding:0 12px}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#090d18;color:#fff;min-height:100vh}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252c40;background:#101729;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:bold;color:#9d8cff}
+.status{font-size:12px;color:#ffbd65}
+.container{max-width:1200px;margin:auto;padding:25px 5%}
+h1{font-size:30px;margin-bottom:8px}
+.subtitle{color:#aab2c5;margin-bottom:25px}
+.panel{background:#121a2c;border:1px solid #29334b;border-radius:15px;padding:20px;margin-bottom:20px}
+h2{font-size:19px;margin-bottom:15px}
+label{display:block;color:#c4cbe0;font-size:13px;margin:13px 0 7px}
+input,textarea,select{width:100%;padding:13px;background:#0b1221;color:white;border:1px solid #35415d;border-radius:9px;outline:none;font-size:14px}
+textarea{resize:vertical;min-height:110px}
+input:focus,textarea:focus{border-color:#9d8cff}
+button{border:0;border-radius:9px;padding:12px 17px;font-weight:bold;cursor:pointer;background:#7864ed;color:white;margin:5px 4px 5px 0}
+button:hover{filter:brightness(1.15)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#26334c}
+.danger{background:#a83d50}
+.green{background:#16865d}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.small{font-size:12px;color:#9da9c2;line-height:1.6;margin-top:10px}
+#message{padding:12px;border-radius:9px;margin:12px 0;display:none;line-height:1.5}
+.success{display:block!important;background:#123d31;color:#9ff0c7}
+.error{display:block!important;background:#4b202b;color:#ffb5c1}
+.info{display:block!important;background:#202e4a;color:#b9d1ff}
+.scene{background:#0b1221;border:1px solid #303c56;padding:15px;border-radius:12px;margin:13px 0}
+.scene-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.scene-head strong{color:#b5a8ff}
+.scene img{width:100%;max-height:300px;object-fit:cover;border-radius:9px;margin-top:10px}
+.scene textarea{min-height:75px}
+.scene input{margin-top:8px}
+.preview{width:100%;max-height:420px;background:#05080e;border-radius:12px;margin-top:12px}
+.hidden{display:none}
+footer{text-align:center;padding:30px;color:#77839d;font-size:12px}
+@media(max-width:600px){h1{font-size:24px}.container{padding:18px 4%}header{padding:15px 4%}.logo{font-size:19px}}
 </style>
 </head>
 <body>
-<header class="top">
-<div class="logo">VISION<span>AI</span> STUDIO</div>
-<button class="secondary" onclick="show('settings')">⚙ API Settings</button>
+
+<header>
+  <div class="logo">✦ VisionAI Studio</div>
+  <div class="status" id="apiStatus">● API Not Connected</div>
 </header>
 
-<div class="wrap">
-<nav>
-<button class="active" data-page="home" onclick="show('home')">🏠 Dashboard</button>
-<button data-page="create" onclick="show('create')">🎬 Create Video</button>
-<button data-page="scenes" onclick="show('scenes')">🎞 Scenes Editor</button>
-<button data-page="settings" onclick="show('settings')">🔑 API Settings</button>
-</nav>
+<div class="container">
+  <h1>Create Videos with AI</h1>
+  <p class="subtitle">Turn your story into scenes, images, narration and a video.</p>
 
-<main>
-<section id="home">
-<span class="tag">AI STORY TO VIDEO</span>
-<h1>Welcome to VisionAI Studio</h1>
-<p class="muted">Turn your imagination into animated stories. Create scenes, voiceovers and videos from your story.</p>
-<div class="grid">
-<div class="panel"><h2>🎬 Story to Video</h2><p class="muted">Convert your story into cinematic scenes.</p><button class="primary" onclick="show('create')">Create New Video</button></div>
-<div class="panel"><h2>🔑 API Connection</h2><p class="muted" id="connection">API not configured</p><button class="secondary" onclick="show('settings')">Configure API</button></div>
-</div>
-<div class="panel"><h2>Workflow</h2><p class="muted">1. Write your story → 2. Generate scenes → 3. Edit scenes → 4. Generate video → 5. Preview your result.</p></div>
-</section>
+  <section class="panel">
+    <h2>🔑 Connect API</h2>
+    <label>API Key</label>
+    <div class="row">
+      <input type="password" id="apiKey" placeholder="Paste your API key here">
+      <button onclick="toggleKey()" class="secondary">Show</button>
+    </div>
+    <div class="row">
+      <button onclick="connectAPI()">Connect API</button>
+      <button class="secondary" onclick="disconnectAPI()">Disconnect</button>
+    </div>
+    <p class="small">This starter uses the OpenAI-compatible API format. If your provider uses another endpoint or model, its settings must be changed in the CONFIG section inside this file.</p>
+  </section>
 
-<section id="create" class="hidden">
-<h1>Create your AI video</h1>
-<p class="muted">Write a story and create a scene-by-scene video plan.</p>
-<div class="panel">
-<label>Video title</label>
-<input id="title" placeholder="My Amazing Cartoon Story">
-<label>Your story / script</label>
-<textarea id="story" placeholder="Ek chhote se gaon mein ek bahadur bachcha rehta tha..."></textarea>
-<div class="grid">
-<div><label>Language</label><select id="language"><option>Hindi</option><option>English</option><option>Hindi and English</option></select></div>
-<div><label>Animation style</label><select id="style"><option>3D Cartoon Animation</option><option>Pixar-style 3D animation</option><option>Realistic Cinematic</option><option>Anime</option><option>2D Cartoon</option></select></div>
-<div><label>Video ratio</label><select id="ratio"><option value="9:16">9:16 - Shorts / Reels</option><option value="16:9">16:9 - YouTube</option><option value="1:1">1:1 - Square</option></select></div>
-<div><label>Video duration</label><select id="duration"><option value="30">30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option><option value="180">3 minutes</option></select></div>
-<div><label>Voice style</label><select id="voice"><option>Natural Hindi Male</option><option>Natural Hindi Female</option><option>English Male</option><option>English Female</option><option>Automatic</option></select></div>
-<div><label>Music</label><select id="music"><option>Cinematic Background Music</option><option>Happy</option><option>Emotional</option><option>Adventure</option><option>Suspense</option><option>None</option></select></div>
-</div>
-<div class="actions">
-<button class="primary" onclick="makeScenes()">✨ Generate Story Scenes</button>
-<button class="secondary" onclick="clearProject()">Clear</button>
-</div>
-</div>
-<div id="status" class="hidden"></div>
-</section>
+  <div id="message"></div>
 
-<section id="scenes" class="hidden">
-<h1>Scene Editor</h1>
-<p class="muted">Edit scene prompts before sending them to your video API.</p>
-<div id="sceneList"><div class="preview">Your generated scenes will appear here.</div></div>
-<div class="actions">
-<button class="secondary" onclick="addScene()">＋ Add Scene</button>
-<button class="primary" onclick="generateVideo()">🚀 Generate Video</button>
-</div>
-</section>
+  <section class="panel">
+    <h2>📝 Create Your Story</h2>
+    <label>Video Title</label>
+    <input id="videoTitle" placeholder="Example: The Lost Kingdom">
+    <label>Write your story</label>
+    <textarea id="story" placeholder="Write your complete story here..."></textarea>
+    <div class="row">
+      <div>
+        <label>Video Style</label>
+        <select id="style">
+          <option>Cinematic</option>
+          <option>Realistic</option>
+          <option>3D Animation</option>
+          <option>Anime</option>
+          <option>Cartoon</option>
+          <option>Documentary</option>
+        </select>
+      </div>
+      <div>
+        <label>Number of Scenes</label>
+        <select id="sceneCount">
+          <option>3</option><option selected>5</option>
+          <option>8</option><option>10</option>
+        </select>
+      </div>
+    </div>
+    <button onclick="generateScenes()" id="generateBtn">✨ Generate Scenes</button>
+  </section>
 
-<section id="settings" class="hidden">
-<h1>API Settings</h1>
-<p class="muted">Enter your API information. The same key can be used for both operations if your provider supports them.</p>
-<div class="panel">
-<h3>API Connection</h3>
-<label>API Key</label>
-<input type="password" id="apiKey" placeholder="Paste your API key">
-<label>API Base URL (for story generation)</label>
-<input id="baseUrl" placeholder="https://api.example.com/v1">
-<label>Text Model</label>
-<input id="textModel" placeholder="Enter your text model name">
-<label>Chat Completion Endpoint (optional)</label>
-<input id="chatEndpoint" placeholder="/chat/completions">
-<div class="actions"><button class="primary" onclick="saveSettings()">💾 Save API Settings</button><button class="secondary" onclick="toggleKey()">Show / Hide Key</button></div>
-</div>
-<div class="panel">
-<h3>Video Generation API</h3>
-<p class="muted">Video APIs have different endpoints and request formats. Enter the details specified in your provider's documentation.</p>
-<label>Video Generation Endpoint URL</label>
-<input id="videoEndpoint" placeholder="https://api.example.com/v1/videos">
-<label>Video Model (if required)</label>
-<input id="videoModel" placeholder="Enter video model name">
-<label>Custom JSON Request Body (optional)</label>
-<textarea id="videoBody" placeholder='Leave empty to use the built-in request format. Or enter your provider-specific JSON, using {{PROMPT}}, {{MODEL}}, {{RATIO}}, {{DURATION}} as placeholders.'></textarea>
-<div class="actions"><button class="primary" onclick="saveSettings()">Save Video Settings</button></div>
-</div>
-<div class="panel">
-<h3>Important</h3>
-<p class="muted">This is a browser-based prototype. Your API key is stored in this browser's local storage. Do not use this setup for public production deployment. A secure backend proxy is recommended to protect API keys. Your provider must allow browser requests (CORS).</p>
-</div>
-</section>
+  <section class="panel">
+    <h2>🎬 Scene Editor</h2>
+    <div class="row">
+      <button class="secondary" onclick="addScene()">+ Add Scene</button>
+      <button class="secondary" onclick="generateAllImages()">🖼 Generate All Images</button>
+    </div>
+    <div id="scenes">
+      <p class="small">Your generated scenes will appear here.</p>
+    </div>
+  </section>
 
-<section id="result" class="hidden">
-<h1>Your Video</h1>
-<div class="panel" id="videoResult"><div class="preview">Your generated video will appear here.</div></div>
-</section>
-</main>
+  <section class="panel">
+    <h2>🎙 Voice Narration</h2>
+    <label>Voice</label>
+    <select id="voiceSelect"></select>
+    <div class="row">
+      <button onclick="playNarration()">▶ Play Narration</button>
+      <button class="secondary" onclick="stopNarration()">■ Stop</button>
+    </div>
+    <p class="small">Uses voices available in your browser/device. It does not generate a downloadable AI voice file.</p>
+  </section>
+
+  <section class="panel">
+    <h2>📽 Video Export</h2>
+    <label>Scene duration (seconds)</label>
+    <input type="number" id="duration" value="4" min="1" max="20">
+    <button class="green" onclick="exportVideo()" id="exportBtn">Create & Export Video</button>
+    <video id="videoPreview" class="preview hidden" controls></video>
+    <p id="exportStatus" class="small"></p>
+  </section>
 </div>
+
+<footer>VisionAI Studio · Create something amazing</footer>
 
 <script>
-let scenes=[];
+// ===========================================
+// CONFIG: Change these values if your provider
+// uses a different OpenAI-compatible API.
+// ===========================================
+const CONFIG = {
+  textEndpoint: "https://api.openai.com/v1/chat/completions",
+  textModel: "gpt-4o-mini",
+  imageEndpoint: "https://api.openai.com/v1/images/generations",
+  imageModel: "dall-e-3"
+};
 
-function settings(){
-return {
-key:localStorage.getItem('va_key')||'',
-base:localStorage.getItem('va_base')||'',
-model:localStorage.getItem('va_model')||'',
-chat:localStorage.getItem('va_chat')||'/chat/completions',
-video:localStorage.getItem('va_video')||'',
-videoModel:localStorage.getItem('va_video_model')||'',
-body:localStorage.getItem('va_body')||''
-};
+let apiKey = localStorage.getItem("visionai_api_key") || "";
+let scenes = [];
+let voices = [];
+let currentVideoURL = null;
+
+const $ = id => document.getElementById(id);
+
+$("apiKey").value = apiKey;
+
+function showMessage(message,type="info"){
+  const box=$("message");
+  box.textContent=message;
+  box.className=type;
 }
-function loadSettings(){
-let s=settings();
-apiKey.value=s.key;baseUrl.value=s.base;textModel.value=s.model;
-chatEndpoint.value=s.chat;videoEndpoint.value=s.video;
-videoModel.value=s.videoModel;videoBody.value=s.body;
-connection.textContent=s.key?'API key saved in this browser':'API not configured';
+
+function toggleKey(){
+  const field=$("apiKey");
+  field.type=field.type==="password"?"text":"password";
 }
-function saveSettings(){
-let vals={
-va_key:apiKey.value.trim(),va_base:baseUrl.value.trim(),
-va_model:textModel.value.trim(),va_chat:chatEndpoint.value.trim(),
-va_video:videoEndpoint.value.trim(),va_video_model:videoModel.value.trim(),
-va_body:videoBody.value
-};
-Object.entries(vals).forEach(([k,v])=>localStorage.setItem(k,v));
-loadSettings();message('API settings saved.');
+
+function setStatus(connected){
+  $("apiStatus").textContent=connected?"● API Connected":"● API Not Connected";
+  $("apiStatus").style.color=connected?"#55e6a5":"#ffbd65";
 }
-function toggleKey(){apiKey.type=apiKey.type==='password'?'text':'password'}
-function show(page){
-document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(page).classList.remove('hidden');
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-if(page==='settings')loadSettings();
+
+function disconnectAPI(){
+  apiKey="";
+  localStorage.removeItem("visionai_api_key");
+  $("apiKey").value="";
+  setStatus(false);
+  showMessage("API disconnected.","info");
 }
-function message(t){
-let el=document.getElementById('status');
-el.classList.remove('hidden');el.textContent=t;
+
+async function connectAPI(){
+  const key=$("apiKey").value.trim();
+  if(!key){
+    showMessage("Please enter your API key.","error");
+    return;
+  }
+
+  apiKey=key;
+  showMessage("Checking API connection...","info");
+
+  try{
+    const response=await fetch(CONFIG.textEndpoint,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer "+apiKey
+      },
+      body:JSON.stringify({
+        model:CONFIG.textModel,
+        messages:[{role:"user",content:"Reply with only OK"}],
+        max_tokens:10
+      })
+    });
+
+    if(!response.ok){
+      const error=await response.text();
+      throw new Error("API error "+response.status+": "+error.slice(0,250));
+    }
+
+    localStorage.setItem("visionai_api_key",apiKey);
+    setStatus(true);
+    showMessage("API connected successfully!","success");
+  }catch(error){
+    setStatus(false);
+    showMessage(error.message,"error");
+  }
 }
-function clearProject(){
-story.value='';title.value='';scenes=[];renderScenes();
-message('Project cleared.');
+
+async function callTextAPI(prompt){
+  if(!apiKey) throw new Error("First connect your API key.");
+
+  const response=await fetch(CONFIG.textEndpoint,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "Authorization":"Bearer "+apiKey
+    },
+    body:JSON.stringify({
+      model:CONFIG.textModel,
+      messages:[
+        {role:"system",content:"You are a professional film scriptwriter. Follow the user's requested JSON format exactly."},
+        {role:"user",content:prompt}
+      ],
+      temperature:0.8
+    })
+  });
+
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error?.message || "Text API request failed.");
+
+  return data.choices?.[0]?.message?.content || "";
 }
-function headers(key){
-return {'Content-Type':'application/json','Authorization':'Bearer '+key};
+
+async function generateScenes(){
+  const story=$("story").value.trim();
+  if(!story){
+    showMessage("Please write your story first.","error");
+    return;
+  }
+
+  const count=Number($("sceneCount").value);
+  const style=$("style").value;
+  const btn=$("generateBtn");
+  btn.disabled=true;
+  btn.textContent="Generating...";
+
+  try{
+    const prompt=`
+Create exactly ${count} video scenes from this story.
+Visual style: ${style}.
+Return ONLY valid JSON, no markdown, in this format:
+{
+ "scenes":[
+  {
+   "title":"Scene title",
+   "description":"Narration for this scene",
+   "image_prompt":"Detailed visual image prompt in ${style} style"
+  }
+ ]
 }
-function endpoint(base,path){
-return base.replace(/\/+$/,'')+'/'+path.replace(/^\/+/,'');
+Story:
+${story}`;
+
+    const result=await callTextAPI(prompt);
+    const clean=result.replace(/```json|```/g,"").trim();
+    const parsed=JSON.parse(clean);
+
+    if(!Array.isArray(parsed.scenes)) throw new Error("AI returned an invalid scene format.");
+
+    scenes=parsed.scenes.map((s,i)=>({
+      id:Date.now()+i,
+      title:s.title||"Scene "+(i+1),
+      description:s.description||"",
+      image_prompt:s.image_prompt||"",
+      image:""
+    }));
+
+    renderScenes();
+    showMessage(scenes.length+" scenes generated successfully!","success");
+  }catch(error){
+    showMessage(error.message,"error");
+  }finally{
+    btn.disabled=false;
+    btn.textContent="✨ Generate Scenes";
+  }
 }
-async function makeScenes(){
-let s=settings();
-let input=story.value.trim();
-if(!input)return alert('Please write your story first.');
-if(!s.key||!s.base||!s.model)return alert('Please configure your API key, base URL and text model first.');
-message('Generating story scenes...');
-let prompt=`You are a professional animated film director. Convert the following story into a detailed scene-by-scene video plan.
-Style: ${style.value}. Language: ${language.value}. Video duration: ${duration.value} seconds.
-Voice: ${voice.value}. Music: ${music.value}.
-Return ONLY valid JSON in this format:
-{"scenes":[{"title":"Scene title","duration":5,"narration":"Narration text","visual_prompt":"Detailed visual description in English, including characters, action, background, camera angle, lighting and animation style"}]}
-Create enough scenes to cover the story. Keep characters visually consistent.
-STORY: ${input}`;
-try{
-let url=endpoint(s.base,s.chat||'/chat/completions');
-let res=await fetch(url,{method:'POST',headers:headers(s.key),body:JSON.stringify({
-model:s.model,messages:[{role:'user',content:prompt}],temperature:0.7
-})});
-let data=await res.json();
-if(!res.ok)throw Error(data.error?.message||JSON.stringify(data));
-let content=data.choices?.[0]?.message?.content;
-if(!content)throw Error('No text returned by API.');
-content=content.replace(/```json|```/g,'').trim();
-let parsed=JSON.parse(content);
-scenes=parsed.scenes||[];
-if(!scenes.length)throw Error('No scenes found in response.');
-renderScenes();show('scenes');message('Scenes generated successfully!');
-}catch(e){message('Error: '+e.message);}
-}
+
 function renderScenes(){
-let box=document.getElementById('sceneList');
-if(!scenes.length){box.innerHTML='<div class="preview">No scenes yet. Generate scenes first.</div>';return;}
-box.innerHTML='';
-scenes.forEach((sc,i)=>{
-let div=document.createElement('div');div.className='scene';
-div.innerHTML=`<h3>Scene ${i+1}: ${escapeHTML(sc.title||'Untitled')}</h3>
-<label>Duration (seconds)</label><input type="number" min="1" value="${Number(sc.duration)||5}" data-i="${i}" data-k="duration">
-<label>Narration</label><textarea data-i="${i}" data-k="narration">${escapeHTML(sc.narration||'')}</textarea>
-<label>Visual prompt</label><textarea data-i="${i}" data-k="visual_prompt">${escapeHTML(sc.visual_prompt||'')}</textarea>
-<div class="actions"><button class="danger" onclick="removeScene(${i})">Delete Scene</button></div>`;
-box.appendChild(div);
-});
-box.querySelectorAll('[data-i]').forEach(el=>el.addEventListener('input',()=>{
-let i=Number(el.dataset.i),k=el.dataset.k;
-scenes[i][k]=k==='duration'?Number(el.value):el.value;
-}));
+  const container=$("scenes");
+  container.innerHTML="";
+
+  if(!scenes.length){
+    container.innerHTML='<p class="small">No scenes created yet.</p>';
+    return;
+  }
+
+  scenes.forEach((scene,index)=>{
+    const card=document.createElement("div");
+    card.className="scene";
+
+    card.innerHTML=`
+      <div class="scene-head">
+        <strong>Scene ${index+1}</strong>
+        <button class="danger" onclick="deleteScene(${index})">Delete</button>
+      </div>
+      <label>Scene Title</label>
+      <input value="${escapeAttr(scene.title)}" data-field="title">
+      <label>Scene Narration</label>
+      <textarea data-field="description">${escapeHTML(scene.description)}</textarea>
+      <label>Image Prompt</label>
+      <textarea data-field="image_prompt">${escapeHTML(scene.image_prompt)}</textarea>
+      <button class="secondary" onclick="generateImage(${index})">Generate Image</button>
+      ${scene.image?`<img src="${scene.image}" alt="Scene image">`:""}
+    `;
+
+    card.querySelectorAll("[data-field]").forEach(input=>{
+      input.addEventListener("input",()=>{
+        scene[input.dataset.field]=input.value;
+      });
+    });
+
+    container.appendChild(card);
+  });
 }
-function escapeHTML(v){
-return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
 }
+
+function escapeAttr(value){
+  return escapeHTML(value);
+}
+
 function addScene(){
-scenes.push({title:'New Scene',duration:5,narration:'',visual_prompt:''});renderScenes();
+  scenes.push({
+    id:Date.now(),
+    title:"New Scene",
+    description:"",
+    image_prompt:"",
+    image:""
+  });
+  renderScenes();
 }
-function removeScene(i){scenes.splice(i,1);renderScenes();}
-async function generateVideo(){
-let s=settings();
-if(!s.key)return alert('Please save your API key first.');
-if(!s.video)return alert('Please enter your video generation endpoint.');
-if(!scenes.length)return alert('Generate scenes first.');
-let prompt=scenes.map((x,i)=>`Scene ${i+1} (${x.duration}s): ${x.visual_prompt}\nNarration: ${x.narration}`).join('\n\n');
-let payload;
-try{
-if(s.body){
-payload=JSON.parse(s.body
-.replaceAll('{{PROMPT}}',JSON.stringify(prompt).slice(1,-1))
-.replaceAll('{{MODEL}}',s.videoModel)
-.replaceAll('{{RATIO}}',ratio.value)
-.replaceAll('{{DURATION}}',duration.value));
-}else{
-payload={model:s.videoModel,prompt,aspect_ratio:ratio.value,duration:Number(duration.value),style:style.value};
+
+function deleteScene(index){
+  scenes.splice(index,1);
+  renderScenes();
 }
-}catch(e){return alert('Invalid custom JSON: '+e.message);}
-show('result');
-videoResult.innerHTML='<div class="preview">⏳ Sending video generation request...<br><br>Please wait for your provider response.</div>';
-try{
-let res=await fetch(s.video,{method:'POST',headers:headers(s.key),body:JSON.stringify(payload)});
-let data=await res.json();
-if(!res.ok)throw Error(data.error?.message||data.message||JSON.stringify(data));
-let videoUrl=data.video_url||data.url||data.output?.video_url||data.output?.url||data.data?.[0]?.url;
-if(videoUrl){
-videoResult.innerHTML='';
-let v=document.createElement('video');v.controls=true;v.src=videoUrl;videoResult.appendChild(v);
-let a=document.createElement('a');a.href=videoUrl;a.download='visionai-video.mp4';a.textContent='Download Video';a.style.display='block';a.style.marginTop='15px';a.style.color='#c5adff';videoResult.appendChild(a);
-}else{
-videoResult.innerHTML='<div class="panel"><h3>Request accepted / response received</h3><p class="muted">Your provider returned a response, but no standard video URL was detected. Check the job ID or response below.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:#c6d2ed"></pre></div>';
-videoResult.querySelector('pre').textContent=JSON.stringify(data,null,2);
+
+async function generateImage(index){
+  if(!apiKey){
+    showMessage("Connect your API key first.","error");
+    return;
+  }
+
+  const scene=scenes[index];
+  if(!scene.image_prompt.trim()){
+    showMessage("Please enter an image prompt.","error");
+    return;
+  }
+
+  showMessage("Generating image for Scene "+(index+1)+"...","info");
+
+  try{
+    const response=await fetch(CONFIG.imageEndpoint,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer "+apiKey
+      },
+      body:JSON.stringify({
+        model:CONFIG.imageModel,
+        prompt:scene.image_prompt,
+        size:"1024x1024",
+        n:1
+      })
+    });
+
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error?.message||"Image generation failed.");
+
+    const url=data.data?.[0]?.url;
+    if(!url) throw new Error("Image URL not returned by provider.");
+
+    scene.image=url;
+    renderScenes();
+    showMessage("Scene image generated!","success");
+  }catch(error){
+    showMessage(error.message,"error");
+  }
 }
-}catch(e){
-videoResult.innerHTML='<div class="panel"><h3>Video API Error</h3><p class="muted"></p></div>';
-videoResult.querySelector('p').textContent=e.message;
+
+async function generateAllImages(){
+  if(!scenes.length){
+    showMessage("Generate scenes first.","error");
+    return;
+  }
+
+  for(let i=0;i<scenes.length;i++){
+    try{
+      await generateImage(i);
+    }catch(e){
+      console.error(e);
+    }
+  }
 }
+
+function loadVoices(){
+  voices=window.speechSynthesis?.getVoices()||[];
+  const select=$("voiceSelect");
+  select.innerHTML="";
+
+  voices.forEach((voice,index)=>{
+    const option=document.createElement("option");
+    option.value=index;
+    option.textContent=voice.name+" ("+voice.lang+")";
+    select.appendChild(option);
+  });
 }
-loadSettings();
+
+function playNarration(){
+  if(!scenes.length){
+    showMessage("Create scenes first.","error");
+    return;
+  }
+
+  stopNarration();
+  const text=scenes.map(s=>s.description).join(". ");
+  const utterance=new SpeechSynthesisUtterance(text);
+  const voice=voices[Number($("voiceSelect").value)];
+  if(voice) utterance.voice=voice;
+  utterance.rate=1;
+  utterance.pitch=1;
+  speechSynthesis.speak(utterance);
+}
+
+function stopNarration(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+}
+
+function loadImage(url){
+  return new Promise((resolve,reject)=>{
+    const img=new Image();
+    img.crossOrigin="anonymous";
+    img.onload=()=>resolve(img);
+    img.onerror=()=>reject(new Error("Could not load a scene image. The image host may block browser access."));
+    img.src=url;
+  });
+}
+
+function wait(ms){
+  return new Promise(resolve=>setTimeout(resolve,ms));
+}
+
+async function exportVideo(){
+  if(!scenes.length){
+    showMessage("Create scenes first.","error");
+    return;
+  }
+
+  if(!window.MediaRecorder){
+    showMessage("Video export is not supported in this browser.","error");
+    return;
+  }
+
+  const btn=$("exportBtn");
+  const status=$("exportStatus");
+  btn.disabled=true;
+  status.textContent="Preparing video...";
+
+  try{
+    const canvas=document.createElement("canvas");
+    canvas.width=1280;
+    canvas.height=720;
+    const ctx=canvas.getContext("2d");
+
+    const stream=canvas.captureStream(30);
+    const mime=[
+      "video/webm;codecs=vp9",
+      "video/webm;codecs=vp8",
+      "video/webm"
+    ].find(type=>MediaRecorder.isTypeSupported(type));
+
+    if(!mime) throw new Error("WebM recording is not supported.");
+
+    const recorder=new MediaRecorder(stream,{mimeType:mime});
+    const chunks=[];
+
+    recorder.ondataavailable=e=>{
+      if(e.data.size) chunks.push(e.data);
+    };
+
+    const stopped=new Promise(resolve=>{
+      recorder.onstop=resolve;
+    });
+
+    recorder.start();
+
+    const seconds=Math.max(1,Math.min(20,Number($("duration").value)||4));
+
+    for(let i=0;i<scenes.length;i++){
+      const scene=scenes[i];
+      status.textContent="Rendering scene "+(i+1)+" of "+scenes.length+"...";
+
+      let img=null;
+      if(scene.image){
+        try{img=await loadImage(scene.image);}catch(e){console.warn(e);}
+      }
+
+      const start=performance.now();
+
+      while(performance.now()-start<seconds*1000){
+        ctx.fillStyle="#101729";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+
+        if(img){
+          const scale=Math.max(canvas.width/img.width,canvas.height/img.height);
+          const w=img.width*scale;
+          const h=img.height*scale;
+          ctx.drawImage(img,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+        }else{
+          ctx.fillStyle="#283653";
+          ctx.fillRect(0,0,canvas.width,canvas.height);
+        }
+
+        ctx.fillStyle="rgba(0,0,0,.65)";
+        ctx.fillRect(0,530,canvas.width,190);
+
+        ctx.fillStyle="#ffffff";
+        ctx.font="bold 34px Arial";
+        ctx.fillText(scene.title.substring(0,55),55,585);
+
+        ctx.font="25px Arial";
+        drawWrappedText(ctx,scene.description,55,635,1150,34,2);
+
+        await wait(33);
+      }
+    }
+
+    recorder.stop();
+    await stopped;
+    stream.getTracks().forEach(track=>track.stop());
+
+    const blob=new Blob(chunks,{type:mime});
+    if(currentVideoURL) URL.revokeObjectURL(currentVideoURL);
+    currentVideoURL=URL.createObjectURL(blob);
+
+    const video=$("videoPreview");
+    video.src=currentVideoURL;
+    video.classList.remove("hidden");
+
+    const link=document.createElement("a");
+    link.href=currentVideoURL;
+    link.download=(($("videoTitle").value||"visionai-video").replace(/[^a-z0-9-_]/gi,"_"))+".webm";
+    link.click();
+
+    status.textContent="Video created! Your WebM video download has started.";
+    showMessage("Video exported successfully!","success");
+  }catch(error){
+    status.textContent="";
+    showMessage(error.message,"error");
+  }finally{
+    btn.disabled=false;
+  }
+}
+
+function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
+  const words=String(text).split(/\s+/);
+  let line="";
+  let lines=0;
+
+  for(const word of words){
+    const test=line?line+" "+word:word;
+    if(ctx.measureText(test).width>maxWidth&&line){
+      ctx.fillText(line,x,y);
+      line=word;
+      y+=lineHeight;
+      lines++;
+      if(lines>=maxLines-1) break;
+    }else{
+      line=test;
+    }
+  }
+
+  if(line&&lines<maxLines) ctx.fillText(line,x,y);
+}
+
+if(apiKey) setStatus(false);
+if(window.speechSynthesis){
+  loadVoices();
+  speechSynthesis.onvoiceschanged=loadVoices;
+}
 </script>
 </body>
 </html>
