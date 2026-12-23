@@ -1,296 +1,298 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VisionAI Studio</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:#eef2ff;font-family:Arial,sans-serif}
-header{padding:22px 6%;border-bottom:1px solid #263047;background:#101729}
-.logo{font-size:25px;font-weight:800;color:#8b9cff}
-.logo span{color:#fff}
-header p{margin:7px 0 0;color:#9ba8c4;font-size:13px}
-main{max-width:1050px;margin:28px auto;padding:0 16px}
-.panel{background:#111a2d;border:1px solid #26344f;border-radius:16px;padding:22px;margin-bottom:20px}
-h2{font-size:19px;margin:0 0 17px}
-label{display:block;color:#cbd5e1;font-size:13px;margin:14px 0 7px}
-textarea,input,select{width:100%;background:#0a1120;color:white;border:1px solid #34425e;border-radius:9px;padding:12px;font-size:14px;outline:none}
-textarea{min-height:135px;resize:vertical}
-input:focus,textarea:focus,select:focus{border-color:#8495ff}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-button{border:0;border-radius:9px;padding:12px 17px;font-weight:700;cursor:pointer}
-.primary{background:linear-gradient(100deg,#6578ff,#9b65ed);color:white;width:100%;margin-top:18px;font-size:15px}
-.secondary{background:#263653;color:#e6edff}
-.small{font-size:12px;padding:9px 13px}
-.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.status{font-size:13px;color:#aab8d5;margin-top:12px;white-space:pre-wrap}
-#videoPreview{width:100%;max-height:520px;background:#050810;border-radius:12px;margin-top:12px}
-#downloadLink{display:none;color:#aab8ff;margin-top:12px;display:inline-block}
-.note{font-size:12px;line-height:1.6;color:#9aa9c5}
-.history-item{padding:10px;border-bottom:1px solid #293650;color:#cbd5e1;font-size:13px;word-break:break-word}
-.keyrow{display:flex;gap:8px;align-items:center}
-.keyrow input{flex:1;min-width:0}
-footer{text-align:center;color:#72809d;font-size:12px;padding:25px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:16px}.keyrow{flex-wrap:wrap}}
+body{margin:0;background:#090d18;color:#f4f6ff;font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 17px;font-weight:700}
+.top{height:65px;border-bottom:1px solid #252d40;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#101626;position:sticky;top:0;z-index:5}
+.logo{font-size:20px;font-weight:900;color:#a78bfa}
+.logo span{color:white}
+.wrap{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px)}
+nav{background:#101626;padding:20px 12px;border-right:1px solid #252d40}
+nav button{display:block;width:100%;text-align:left;background:transparent;color:#aeb9d1;margin:5px 0}
+nav button.active,nav button:hover{background:#29264b;color:white}
+main{padding:25px;max-width:1200px;width:100%;margin:auto}
+h1{font-size:27px;margin:5px 0 8px}
+.muted{color:#9aa7c1;font-size:13px;line-height:1.6}
+.panel{background:#131b2c;border:1px solid #29344b;border-radius:15px;padding:20px;margin:17px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{display:block;color:#bac6dd;font-size:13px;margin:12px 0 7px}
+input,textarea,select{width:100%;padding:12px;background:#0b1220;border:1px solid #35415b;color:white;border-radius:9px;outline:none}
+textarea{min-height:125px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:#9b83ff}
+.primary{background:linear-gradient(100deg,#7855ed,#bd56c8);color:white}
+.secondary{background:#26334b;color:white}
+.danger{background:#642e42;color:white}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tag{display:inline-block;background:#282348;color:#c8baff;padding:6px 10px;border-radius:20px;font-size:12px}
+.scene{border:1px solid #303b53;background:#0d1525;padding:15px;border-radius:12px;margin:12px 0}
+.scene h3{margin:0 0 8px;font-size:15px}
+.scene textarea{min-height:80px}
+.hidden{display:none!important}
+#status{padding:12px;border-radius:9px;background:#202a40;color:#d6dfff;margin-top:15px;white-space:pre-wrap;font-size:13px}
+video{width:100%;max-height:420px;background:#05070c;border-radius:12px}
+.preview{min-height:150px;display:grid;place-items:center;background:#0a1020;border:1px dashed #44516c;border-radius:12px;color:#8d9ab4;text-align:center;padding:20px}
+small{color:#9aa7c1}
+@media(max-width:700px){
+.wrap{grid-template-columns:1fr}
+nav{display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid #29344b}
+nav button{white-space:nowrap;width:auto;margin:3px}
+main{padding:14px}
+.grid{grid-template-columns:1fr}
+.top{padding:0 12px}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">VisionAI <span>Studio</span></div>
-  <p>AI Text to Video Generator</p>
+<header class="top">
+<div class="logo">VISION<span>AI</span> STUDIO</div>
+<button class="secondary" onclick="show('settings')">⚙ API Settings</button>
 </header>
 
+<div class="wrap">
+<nav>
+<button class="active" data-page="home" onclick="show('home')">🏠 Dashboard</button>
+<button data-page="create" onclick="show('create')">🎬 Create Video</button>
+<button data-page="scenes" onclick="show('scenes')">🎞 Scenes Editor</button>
+<button data-page="settings" onclick="show('settings')">🔑 API Settings</button>
+</nav>
+
 <main>
-  <section class="panel">
-    <h2>🎬 Create Your Video</h2>
-    <label for="prompt">अपना वीडियो प्रॉम्प्ट लिखें</label>
-    <textarea id="prompt" placeholder="उदाहरण: एक छोटे गांव में रहने वाले बच्चे की मजेदार कहानी, cinematic cartoon animation, beautiful scenes..."></textarea>
+<section id="home">
+<span class="tag">AI STORY TO VIDEO</span>
+<h1>Welcome to VisionAI Studio</h1>
+<p class="muted">Turn your imagination into animated stories. Create scenes, voiceovers and videos from your story.</p>
+<div class="grid">
+<div class="panel"><h2>🎬 Story to Video</h2><p class="muted">Convert your story into cinematic scenes.</p><button class="primary" onclick="show('create')">Create New Video</button></div>
+<div class="panel"><h2>🔑 API Connection</h2><p class="muted" id="connection">API not configured</p><button class="secondary" onclick="show('settings')">Configure API</button></div>
+</div>
+<div class="panel"><h2>Workflow</h2><p class="muted">1. Write your story → 2. Generate scenes → 3. Edit scenes → 4. Generate video → 5. Preview your result.</p></div>
+</section>
 
-    <div class="examples">
-      <button class="secondary small" onclick="setPrompt('एक जादुई जंगल में एक छोटा बच्चा खो जाता है। वहां उसे बोलने वाले जानवर मिलते हैं। Cinematic 3D cartoon animation, beautiful lighting, entertaining Hindi story.')">जादुई जंगल</button>
-      <button class="secondary small" onclick="setPrompt('एक बहादुर छोटे रोबोट की मजेदार कहानी, futuristic city, cinematic 3D cartoon animation, expressive characters.')">रोबोट कहानी</button>
-      <button class="secondary small" onclick="setPrompt('एक गांव के किसान और उसके समझदार बेटे की प्रेरणादायक कहानी, realistic cinematic animation, beautiful village scenes.')">गांव की कहानी</button>
-    </div>
+<section id="create" class="hidden">
+<h1>Create your AI video</h1>
+<p class="muted">Write a story and create a scene-by-scene video plan.</p>
+<div class="panel">
+<label>Video title</label>
+<input id="title" placeholder="My Amazing Cartoon Story">
+<label>Your story / script</label>
+<textarea id="story" placeholder="Ek chhote se gaon mein ek bahadur bachcha rehta tha..."></textarea>
+<div class="grid">
+<div><label>Language</label><select id="language"><option>Hindi</option><option>English</option><option>Hindi and English</option></select></div>
+<div><label>Animation style</label><select id="style"><option>3D Cartoon Animation</option><option>Pixar-style 3D animation</option><option>Realistic Cinematic</option><option>Anime</option><option>2D Cartoon</option></select></div>
+<div><label>Video ratio</label><select id="ratio"><option value="9:16">9:16 - Shorts / Reels</option><option value="16:9">16:9 - YouTube</option><option value="1:1">1:1 - Square</option></select></div>
+<div><label>Video duration</label><select id="duration"><option value="30">30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option><option value="180">3 minutes</option></select></div>
+<div><label>Voice style</label><select id="voice"><option>Natural Hindi Male</option><option>Natural Hindi Female</option><option>English Male</option><option>English Female</option><option>Automatic</option></select></div>
+<div><label>Music</label><select id="music"><option>Cinematic Background Music</option><option>Happy</option><option>Emotional</option><option>Adventure</option><option>Suspense</option><option>None</option></select></div>
+</div>
+<div class="actions">
+<button class="primary" onclick="makeScenes()">✨ Generate Story Scenes</button>
+<button class="secondary" onclick="clearProject()">Clear</button>
+</div>
+</div>
+<div id="status" class="hidden"></div>
+</section>
 
-    <div class="grid">
-      <div>
-        <label for="duration">वीडियो अवधि</label>
-        <select id="duration">
-          <option value="5">5 सेकंड</option>
-          <option value="10" selected>10 सेकंड</option>
-          <option value="15">15 सेकंड</option>
-          <option value="20">20 सेकंड</option>
-        </select>
-      </div>
-      <div>
-        <label for="ratio">वीडियो अनुपात</label>
-        <select id="ratio">
-          <option value="16:9">Landscape 16:9</option>
-          <option value="9:16">Portrait 9:16</option>
-        </select>
-      </div>
-      <div>
-        <label for="model">AI Model</label>
-        <select id="model">
-          <option value="auto">Auto</option>
-        </select>
-      </div>
-    </div>
+<section id="scenes" class="hidden">
+<h1>Scene Editor</h1>
+<p class="muted">Edit scene prompts before sending them to your video API.</p>
+<div id="sceneList"><div class="preview">Your generated scenes will appear here.</div></div>
+<div class="actions">
+<button class="secondary" onclick="addScene()">＋ Add Scene</button>
+<button class="primary" onclick="generateVideo()">🚀 Generate Video</button>
+</div>
+</section>
 
-    <button class="primary" id="generateBtn" onclick="generateVideo()">✨ Generate Video</button>
-    <div class="status" id="status">अपना प्रॉम्प्ट लिखें और Generate Video दबाएं।</div>
-  </section>
+<section id="settings" class="hidden">
+<h1>API Settings</h1>
+<p class="muted">Enter your API information. The same key can be used for both operations if your provider supports them.</p>
+<div class="panel">
+<h3>API Connection</h3>
+<label>API Key</label>
+<input type="password" id="apiKey" placeholder="Paste your API key">
+<label>API Base URL (for story generation)</label>
+<input id="baseUrl" placeholder="https://api.example.com/v1">
+<label>Text Model</label>
+<input id="textModel" placeholder="Enter your text model name">
+<label>Chat Completion Endpoint (optional)</label>
+<input id="chatEndpoint" placeholder="/chat/completions">
+<div class="actions"><button class="primary" onclick="saveSettings()">💾 Save API Settings</button><button class="secondary" onclick="toggleKey()">Show / Hide Key</button></div>
+</div>
+<div class="panel">
+<h3>Video Generation API</h3>
+<p class="muted">Video APIs have different endpoints and request formats. Enter the details specified in your provider's documentation.</p>
+<label>Video Generation Endpoint URL</label>
+<input id="videoEndpoint" placeholder="https://api.example.com/v1/videos">
+<label>Video Model (if required)</label>
+<input id="videoModel" placeholder="Enter video model name">
+<label>Custom JSON Request Body (optional)</label>
+<textarea id="videoBody" placeholder='Leave empty to use the built-in request format. Or enter your provider-specific JSON, using {{PROMPT}}, {{MODEL}}, {{RATIO}}, {{DURATION}} as placeholders.'></textarea>
+<div class="actions"><button class="primary" onclick="saveSettings()">Save Video Settings</button></div>
+</div>
+<div class="panel">
+<h3>Important</h3>
+<p class="muted">This is a browser-based prototype. Your API key is stored in this browser's local storage. Do not use this setup for public production deployment. A secure backend proxy is recommended to protect API keys. Your provider must allow browser requests (CORS).</p>
+</div>
+</section>
 
-  <section class="panel">
-    <h2>🎥 Video Preview</h2>
-    <video id="videoPreview" controls playsinline style="display:none"></video>
-    <div id="previewMessage" class="status">आपका वीडियो यहां दिखाई देगा।</div>
-    <a id="downloadLink" download="visionai-video.mp4">⬇ वीडियो डाउनलोड करें</a>
-  </section>
-
-  <section class="panel">
-    <h2>🔑 FreeLLMAPI Settings</h2>
-    <label for="apiKey">API Key</label>
-    <div class="keyrow">
-      <input id="apiKey" type="password" placeholder="अपनी FreeLLMAPI key डालें" autocomplete="off">
-      <button class="secondary" id="saveKeyBtn" onclick="saveKey()">Save Key</button>
-      <button class="secondary" id="editKeyBtn" onclick="editKey()" style="display:none">Edit Key</button>
-    </div>
-    <p class="note">Key इसी ब्राउज़र में सेव होगी। यह सार्वजनिक वेबसाइट पर पूरी तरह सुरक्षित स्टोरेज नहीं है। अपनी API key किसी दूसरे व्यक्ति के साथ शेयर न करें।</p>
-    <div class="status" id="keyStatus"></div>
-  </section>
-
-  <section class="panel">
-    <h2>🕘 Prompt History</h2>
-    <div id="history"><div class="note">अभी कोई हिस्ट्री नहीं है।</div></div>
-  </section>
+<section id="result" class="hidden">
+<h1>Your Video</h1>
+<div class="panel" id="videoResult"><div class="preview">Your generated video will appear here.</div></div>
+</section>
 </main>
-
-<footer>VisionAI Studio</footer>
+</div>
 
 <script>
-const API_URL = "http://localhost:3001/v1/videos/generations";
+let scenes=[];
 
-let videoObjectUrl = null;
-
-function setPrompt(value) {
-  document.getElementById("prompt").value = value;
+function settings(){
+return {
+key:localStorage.getItem('va_key')||'',
+base:localStorage.getItem('va_base')||'',
+model:localStorage.getItem('va_model')||'',
+chat:localStorage.getItem('va_chat')||'/chat/completions',
+video:localStorage.getItem('va_video')||'',
+videoModel:localStorage.getItem('va_video_model')||'',
+body:localStorage.getItem('va_body')||''
+};
 }
-
-function saveKey() {
-  const key = document.getElementById("apiKey").value.trim();
-
-  if (!key) {
-    document.getElementById("keyStatus").textContent = "पहले API key डालें।";
-    return;
-  }
-
-  localStorage.setItem("visionai_freellmapi_key", key);
-  document.getElementById("apiKey").value = "";
-  document.getElementById("apiKey").disabled = true;
-  document.getElementById("saveKeyBtn").style.display = "none";
-  document.getElementById("editKeyBtn").style.display = "inline-block";
-  document.getElementById("keyStatus").textContent = "✅ API Key सेव हो गई।";
+function loadSettings(){
+let s=settings();
+apiKey.value=s.key;baseUrl.value=s.base;textModel.value=s.model;
+chatEndpoint.value=s.chat;videoEndpoint.value=s.video;
+videoModel.value=s.videoModel;videoBody.value=s.body;
+connection.textContent=s.key?'API key saved in this browser':'API not configured';
 }
-
-function editKey() {
-  document.getElementById("apiKey").disabled = false;
-  document.getElementById("apiKey").value = "";
-  document.getElementById("apiKey").placeholder = "नई API key डालें";
-  document.getElementById("saveKeyBtn").style.display = "inline-block";
-  document.getElementById("editKeyBtn").style.display = "none";
-  document.getElementById("keyStatus").textContent = "नई key डालकर Save Key दबाएं।";
+function saveSettings(){
+let vals={
+va_key:apiKey.value.trim(),va_base:baseUrl.value.trim(),
+va_model:textModel.value.trim(),va_chat:chatEndpoint.value.trim(),
+va_video:videoEndpoint.value.trim(),va_video_model:videoModel.value.trim(),
+va_body:videoBody.value
+};
+Object.entries(vals).forEach(([k,v])=>localStorage.setItem(k,v));
+loadSettings();message('API settings saved.');
 }
-
-function loadKeySettings() {
-  const key = localStorage.getItem("visionai_freellmapi_key");
-
-  if (key) {
-    document.getElementById("apiKey").disabled = true;
-    document.getElementById("saveKeyBtn").style.display = "none";
-    document.getElementById("editKeyBtn").style.display = "inline-block";
-    document.getElementById("keyStatus").textContent = "✅ API Key सेव है।";
-  }
+function toggleKey(){apiKey.type=apiKey.type==='password'?'text':'password'}
+function show(page){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(page).classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+if(page==='settings')loadSettings();
 }
-
-function addHistory(prompt) {
-  let items = [];
-  try {
-    items = JSON.parse(localStorage.getItem("visionai_history") || "[]");
-  } catch (e) {
-    items = [];
-  }
-
-  items.unshift(prompt);
-  items = items.slice(0, 10);
-  localStorage.setItem("visionai_history", JSON.stringify(items));
-  showHistory();
+function message(t){
+let el=document.getElementById('status');
+el.classList.remove('hidden');el.textContent=t;
 }
-
-function showHistory() {
-  let items = [];
-  try {
-    items = JSON.parse(localStorage.getItem("visionai_history") || "[]");
-  } catch (e) {
-    items = [];
-  }
-
-  const box = document.getElementById("history");
-
-  if (!items.length) {
-    box.innerHTML = '<div class="note">अभी कोई हिस्ट्री नहीं है।</div>';
-    return;
-  }
-
-  box.innerHTML = "";
-  items.forEach(function(item) {
-    const div = document.createElement("div");
-    div.className = "history-item";
-    div.textContent = item;
-    div.style.cursor = "pointer";
-    div.title = "इस प्रॉम्प्ट को दोबारा इस्तेमाल करें";
-    div.onclick = function() {
-      document.getElementById("prompt").value = item;
-    };
-    box.appendChild(div);
-  });
+function clearProject(){
+story.value='';title.value='';scenes=[];renderScenes();
+message('Project cleared.');
 }
-
-async function generateVideo() {
-  const prompt = document.getElementById("prompt").value.trim();
-  const key = localStorage.getItem("visionai_freellmapi_key");
-  const status = document.getElementById("status");
-  const button = document.getElementById("generateBtn");
-  const preview = document.getElementById("videoPreview");
-  const previewMessage = document.getElementById("previewMessage");
-  const downloadLink = document.getElementById("downloadLink");
-
-  if (!key) {
-    status.textContent = "❌ API Key सेव नहीं है। पहले FreeLLMAPI key सेव करें।";
-    return;
-  }
-
-  if (!prompt) {
-    status.textContent = "❌ पहले वीडियो प्रॉम्प्ट लिखें।";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "⏳ वीडियो बन रहा है...";
-  status.textContent = "FreeLLMAPI से कनेक्ट हो रहे हैं। वीडियो बनने में कुछ मिनट लग सकते हैं...";
-  preview.style.display = "none";
-  previewMessage.textContent = "वीडियो जनरेट हो रहा है...";
-  downloadLink.style.display = "none";
-
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Authorization": "Bearer " + key,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: document.getElementById("model").value,
-        prompt: prompt,
-        duration: Number(document.getElementById("duration").value),
-        aspect_ratio: document.getElementById("ratio").value
-      })
-    });
-
-    if (!response.ok) {
-      let errorText = await response.text();
-      try {
-        const errorData = JSON.parse(errorText);
-        errorText = errorData.error?.message || errorData.message || errorText;
-      } catch (e) {}
-      throw new Error("API Error " + response.status + ": " + errorText.slice(0, 700));
-    }
-
-    const blob = await response.blob();
-
-    if (!blob || blob.size === 0) {
-      throw new Error("API ने खाली वीडियो फाइल भेजी है।");
-    }
-
-    if (videoObjectUrl) {
-      URL.revokeObjectURL(videoObjectUrl);
-    }
-
-    videoObjectUrl = URL.createObjectURL(blob);
-    preview.src = videoObjectUrl;
-    preview.style.display = "block";
-    previewMessage.textContent = "✅ वीडियो तैयार है!";
-    downloadLink.href = videoObjectUrl;
-    downloadLink.style.display = "inline-block";
-
-    status.textContent = "✅ वीडियो सफलतापूर्वक बन गया!";
-    addHistory(prompt);
-
-  } catch (error) {
-    console.error(error);
-    status.textContent = "❌ " + error.message;
-
-    if (error instanceof TypeError) {
-      status.textContent =
-        "❌ FreeLLMAPI से कनेक्शन नहीं हो पाया।\n\n" +
-        "जांचें:\n" +
-        "1. आपके कंप्यूटर पर FreeLLMAPI चल रहा हो।\n" +
-        "2. उसका सर्वर localhost:3001 पर चालू हो।\n" +
-        "3. CORS या browser mixed-content error तो नहीं आ रहा।\n\n" +
-        "तकनीकी जानकारी: " + error.message;
-    }
-
-    previewMessage.textContent = "वीडियो नहीं बन पाया। ऊपर दिख रहा error देखें।";
-  } finally {
-    button.disabled = false;
-    button.textContent = "✨ Generate Video";
-  }
+function headers(key){
+return {'Content-Type':'application/json','Authorization':'Bearer '+key};
 }
-
-loadKeySettings();
-showHistory();
+function endpoint(base,path){
+return base.replace(/\/+$/,'')+'/'+path.replace(/^\/+/,'');
+}
+async function makeScenes(){
+let s=settings();
+let input=story.value.trim();
+if(!input)return alert('Please write your story first.');
+if(!s.key||!s.base||!s.model)return alert('Please configure your API key, base URL and text model first.');
+message('Generating story scenes...');
+let prompt=`You are a professional animated film director. Convert the following story into a detailed scene-by-scene video plan.
+Style: ${style.value}. Language: ${language.value}. Video duration: ${duration.value} seconds.
+Voice: ${voice.value}. Music: ${music.value}.
+Return ONLY valid JSON in this format:
+{"scenes":[{"title":"Scene title","duration":5,"narration":"Narration text","visual_prompt":"Detailed visual description in English, including characters, action, background, camera angle, lighting and animation style"}]}
+Create enough scenes to cover the story. Keep characters visually consistent.
+STORY: ${input}`;
+try{
+let url=endpoint(s.base,s.chat||'/chat/completions');
+let res=await fetch(url,{method:'POST',headers:headers(s.key),body:JSON.stringify({
+model:s.model,messages:[{role:'user',content:prompt}],temperature:0.7
+})});
+let data=await res.json();
+if(!res.ok)throw Error(data.error?.message||JSON.stringify(data));
+let content=data.choices?.[0]?.message?.content;
+if(!content)throw Error('No text returned by API.');
+content=content.replace(/```json|```/g,'').trim();
+let parsed=JSON.parse(content);
+scenes=parsed.scenes||[];
+if(!scenes.length)throw Error('No scenes found in response.');
+renderScenes();show('scenes');message('Scenes generated successfully!');
+}catch(e){message('Error: '+e.message);}
+}
+function renderScenes(){
+let box=document.getElementById('sceneList');
+if(!scenes.length){box.innerHTML='<div class="preview">No scenes yet. Generate scenes first.</div>';return;}
+box.innerHTML='';
+scenes.forEach((sc,i)=>{
+let div=document.createElement('div');div.className='scene';
+div.innerHTML=`<h3>Scene ${i+1}: ${escapeHTML(sc.title||'Untitled')}</h3>
+<label>Duration (seconds)</label><input type="number" min="1" value="${Number(sc.duration)||5}" data-i="${i}" data-k="duration">
+<label>Narration</label><textarea data-i="${i}" data-k="narration">${escapeHTML(sc.narration||'')}</textarea>
+<label>Visual prompt</label><textarea data-i="${i}" data-k="visual_prompt">${escapeHTML(sc.visual_prompt||'')}</textarea>
+<div class="actions"><button class="danger" onclick="removeScene(${i})">Delete Scene</button></div>`;
+box.appendChild(div);
+});
+box.querySelectorAll('[data-i]').forEach(el=>el.addEventListener('input',()=>{
+let i=Number(el.dataset.i),k=el.dataset.k;
+scenes[i][k]=k==='duration'?Number(el.value):el.value;
+}));
+}
+function escapeHTML(v){
+return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function addScene(){
+scenes.push({title:'New Scene',duration:5,narration:'',visual_prompt:''});renderScenes();
+}
+function removeScene(i){scenes.splice(i,1);renderScenes();}
+async function generateVideo(){
+let s=settings();
+if(!s.key)return alert('Please save your API key first.');
+if(!s.video)return alert('Please enter your video generation endpoint.');
+if(!scenes.length)return alert('Generate scenes first.');
+let prompt=scenes.map((x,i)=>`Scene ${i+1} (${x.duration}s): ${x.visual_prompt}\nNarration: ${x.narration}`).join('\n\n');
+let payload;
+try{
+if(s.body){
+payload=JSON.parse(s.body
+.replaceAll('{{PROMPT}}',JSON.stringify(prompt).slice(1,-1))
+.replaceAll('{{MODEL}}',s.videoModel)
+.replaceAll('{{RATIO}}',ratio.value)
+.replaceAll('{{DURATION}}',duration.value));
+}else{
+payload={model:s.videoModel,prompt,aspect_ratio:ratio.value,duration:Number(duration.value),style:style.value};
+}
+}catch(e){return alert('Invalid custom JSON: '+e.message);}
+show('result');
+videoResult.innerHTML='<div class="preview">⏳ Sending video generation request...<br><br>Please wait for your provider response.</div>';
+try{
+let res=await fetch(s.video,{method:'POST',headers:headers(s.key),body:JSON.stringify(payload)});
+let data=await res.json();
+if(!res.ok)throw Error(data.error?.message||data.message||JSON.stringify(data));
+let videoUrl=data.video_url||data.url||data.output?.video_url||data.output?.url||data.data?.[0]?.url;
+if(videoUrl){
+videoResult.innerHTML='';
+let v=document.createElement('video');v.controls=true;v.src=videoUrl;videoResult.appendChild(v);
+let a=document.createElement('a');a.href=videoUrl;a.download='visionai-video.mp4';a.textContent='Download Video';a.style.display='block';a.style.marginTop='15px';a.style.color='#c5adff';videoResult.appendChild(a);
+}else{
+videoResult.innerHTML='<div class="panel"><h3>Request accepted / response received</h3><p class="muted">Your provider returned a response, but no standard video URL was detected. Check the job ID or response below.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:#c6d2ed"></pre></div>';
+videoResult.querySelector('pre').textContent=JSON.stringify(data,null,2);
+}
+}catch(e){
+videoResult.innerHTML='<div class="panel"><h3>Video API Error</h3><p class="muted"></p></div>';
+videoResult.querySelector('p').textContent=e.message;
+}
+}
+loadSettings();
 </script>
 </body>
 </html>
